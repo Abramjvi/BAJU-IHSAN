@@ -11,6 +11,8 @@ out.mkdir()
 for f in ("index.html", "toko.html", "style.css", "app.js"):
     shutil.copy(pub / f, out / f)
 shutil.copytree(pub / "katalog", out / "katalog")
+if (pub.joinpath("foto").exists()):
+    shutil.copytree(pub / "foto", out / "foto")
 shutil.copy(root / "demo" / "static-api.js", out / "static-api.js")
 (out / ".nojekyll").write_text("")
 

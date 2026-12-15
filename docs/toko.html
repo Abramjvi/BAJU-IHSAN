@@ -30,7 +30,7 @@ main{max-width:1150px;margin:0 auto;padding:28px 20px 80px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .pic{height:170px;display:flex;align-items:center;justify-content:center;background:#eceae6;position:relative}
-.pic svg{width:110px;height:110px}
+.pic svg{width:150px;height:150px}
 .badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px}
 .badge.low{background:#b45309}.badge.out{background:#6b7280}
 .info{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -122,10 +122,29 @@ let produk = [], band = 'Semua', q = '', cart = JSON.parse(localStorage.getItem(
 
 const saveCart = () => localStorage.setItem('toko-cart', JSON.stringify(cart));
 const bySku = s => produk.find(p => p.sku === s);
-function shirt(warna) {
+const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Motif ilustrasi orisinal per band (bukan logo/foto resmi), digambar di dada kaos.
+function motif(band, ink) {
+  const b = String(band || '').toLowerCase(), f = `fill="${ink}"`, s = `stroke="${ink}" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+  if (b.includes('metallica')) return `<path d="M50 30 41 50h7l-4 14 13-19h-7l5-15z" ${f}/><path d="M33 44 45 58M67 44 55 58" ${s}/>`;
+  if (b.includes('nirvana')) return `<circle cx="50" cy="48" r="14" ${s}/><path d="M43 43l4 3M43 46l4-3M53 43l4 3M53 46l4-3M42 53q8 8 16 0" ${s}/>`;
+  if (b.includes('linkin')) return `<path d="M50 32 63 40v16L50 64 37 56V40z" ${s}/><path d="M50 40 57 44v8l-7 4-7-4v-8z" ${s}/><circle cx="50" cy="48" r="2" ${f}/>`;
+  if (b.includes('slipknot')) return [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const an = i / 9 * 6.283 - 1.57; return `<circle cx="${(50 + 14 * Math.cos(an)).toFixed(1)}" cy="${(48 + 14 * Math.sin(an)).toFixed(1)}" r="2.6" ${f}/>`; }).join('') + `<circle cx="50" cy="48" r="4" ${s}/>`;
+  if (b.includes('iron') || b.includes('maiden')) return `<path d="M40 46q0-12 10-12t10 12q0 5-3 8v5H43v-5q-3-3-3-8z" ${s}/><circle cx="45.5" cy="47" r="2.6" ${f}/><circle cx="54.5" cy="47" r="2.6" ${f}/><path d="M48 55h4" ${s}/>`;
+  return `<path d="M50 34 54 45l12 1-9 8 3 12-10-6-10 6 3-12-9-8 12-1z" ${s}/>`;
+}
+function shirt(warna, band, desain) {
   const w = String(warna || '').toLowerCase(); const key = Object.keys(WARNA).find(k => w.includes(k));
   const c = WARNA[key] || '#1f2937';
-  return `<svg viewBox="0 0 100 100"><path d="M30 12 14 24l8 16 8-4v50h40V36l8 4 8-16L70 12c-3 7-10 10-20 10s-17-3-20-10z" fill="${c}" stroke="#00000033" stroke-width="1.5"/></svg>`;
+  const lum = (() => { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; })();
+  const ink = lum > 0.6 ? '#111827' : '#f3f4f6';
+  const label = String(band || '').toUpperCase().slice(0, 14);
+  return `<svg viewBox="0 0 100 100"><path d="M30 12 14 24l8 16 8-4v50h40V36l8 4 8-16L70 12c-3 7-10 10-20 10s-17-3-20-10z" fill="${c}" stroke="#00000033" stroke-width="1.5"/>${motif(band, ink)}<text x="50" y="76" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="800" font-size="${Math.min(6.5, 34 / (label.length * 0.95)).toFixed(2)}" textLength="${Math.min(34, label.length * 5).toFixed(1)}" lengthAdjust="spacingAndGlyphs" fill="${ink}">${esc(label)}</text></svg>`;
+}
+// Foto sendiri (opsional): taruh di folder foto/ dengan nama <band>-<desain>.jpg, mis. foto/metallica-master-of-puppets.jpg
+function pic(f) {
+  const src = `foto/${slug(f.band)}-${slug(f.desain)}.jpg`;
+  return `<img src="${src}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(shirt(f.warna, f.band, f.desain))}')">`;
 }
 
 async function load() {
@@ -160,7 +179,7 @@ function grid() {
     const low = ada.length && ada.every(p => p.sisa <= 5);
     const badge = !ada.length ? '<span class="badge out">Habis</span>' : low ? '<span class="badge low">Stok tipis</span>' : '';
     const opts = g.map(p => `<option value="${esc(p.sku)}" ${p.sisa <= 0 ? 'disabled' : ''}>${esc(p.ukuran || 'All size')}${p.sisa <= 0 ? ' (habis)' : ''}</option>`).join('');
-    return `<div class="card"><div class="pic">${shirt(f.warna)}${badge}</div>
+    return `<div class="card"><div class="pic">${pic(f)}${badge}</div>
       <div class="info"><span class="band">${esc(f.band)}</span><span class="name">${esc(f.desain)}</span><span class="price">${rp(f.harga_jual)}</span>
       <div class="row"><select data-g="${i}">${opts}</select><button class="btn" data-add="${i}" ${ada.length ? '' : 'disabled'}>+ Keranjang</button></div></div></div>`;
   }).join('');
