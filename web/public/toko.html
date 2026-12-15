@@ -105,11 +105,14 @@ footer{background:#111;color:#aaa;text-align:center;padding:24px;font-size:13px}
   </div>
 </div>
 
+<script src="kontak.local.js" onerror="void 0"></script>
 <script>
-// Nomor WhatsApp penjual (format internasional tanpa +, mis. 6281234567890). Kosongkan bila belum ada.
-const WA_NUMBER = '628816730928';
-// Email penerima pesanan (tombol cadangan, membuka aplikasi email pelanggan).
-const EMAIL_TO = 'abramjvi@gmail.com';
+// Kontak penjual TIDAK ditulis di sini (repo publik). Isi di file lokal kontak.local.js:
+//   window.TOKO_KONTAK = { wa: '62812xxxxxxx', email: 'nama@contoh.com' };
+// File itu diabaikan git. Tanpa file itu, pelanggan hanya mendapat teks pesanan untuk disalin.
+const K = window.TOKO_KONTAK || {};
+const WA_NUMBER = K.wa || '';
+const EMAIL_TO = K.email || '';
 const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => document.querySelector(s);

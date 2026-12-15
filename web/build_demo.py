@@ -20,7 +20,7 @@ def inject(path, tag, before):
     path.write_text(t.replace(before, tag + "\n" + before, 1), encoding="utf-8")
 
 inject(out / "index.html", '<script src="static-api.js"></script>', '<script src="app.js"')
-inject(out / "toko.html", '<script src="static-api.js"></script>', '<script>\n// Nomor WhatsApp')
+inject(out / "toko.html", '<script src="static-api.js"></script>', '<script src="kontak.local.js"')
 k = out / "katalog" / "index.html"
 t = k.read_text(encoding="utf-8")
 m = re.search(r'<script type="module"', t)
