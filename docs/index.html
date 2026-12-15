@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keuangan Baju Band</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="menuBtn" aria-label="Menu">&#9776;</button>
+  <strong id="brand">Keuangan Baju Band</strong>
+</header>
+<nav id="nav">
+  <div class="nav-group">Ringkasan</div>
+  <a href="#ringkasan">Ringkasan</a>
+  <div class="nav-group">Catat</div>
+  <a href="#pesanan">Pesanan</a>
+  <a href="#potongan">Potongan pesanan</a>
+  <a href="#pencairan">Pencairan dana</a>
+  <a href="#biaya">Biaya usaha</a>
+  <a href="#stok">Mutasi stok</a>
+  <a href="#keuangan">Modal, prive, utang</a>
+  <a href="#impor">Impor laporan</a>
+  <div class="nav-group">Data</div>
+  <a href="#produk">Produk &amp; stok</a>
+  <a href="#katalog">Katalog baju</a>
+  <div class="nav-group">Laporan</div>
+  <a href="#bulanan">Laporan bulanan</a>
+  <a href="#labaproduk">Laba per produk</a>
+  <a href="#rekon">Rekonsiliasi</a>
+  <div class="nav-group">Sistem</div>
+  <a href="#pengaturan">Pengaturan</a>
+</nav>
+<main id="view"><p class="muted">Memuat...</p></main>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<div id="toast"></div>
+<script src="static-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

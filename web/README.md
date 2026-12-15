@@ -47,3 +47,11 @@ Menu **Katalog baju** memakai komponen `ClothingRailHero` (`ui/src/components/ui
 - Foto produk belum didukung (memakai ilustrasi bawaan komponen). Untuk foto, tambahkan kolom gambar di Produk lalu isi `image`, `backImage`, `sideImage` di `ui/src/main.tsx`.
 - **Hanya perlu build ulang bila Anda mengubah isi `ui/src`**: `cd ui && npm install && npm run build` (Node 18+; dipakai Vite 6 karena Node 21.4). Hasilnya menimpa `public/katalog/`. Pemakaian sehari-hari tidak butuh Node.
 - Pengembangan: `npm run dev` (proxy `/api.php` ke port 8765, jalankan `start.bat` dulu).
+
+## Demo online (GitHub Pages, tanpa PHP)
+Folder `docs/` di root repo adalah versi **statis** aplikasi ini untuk GitHub Pages. GitHub Pages tidak bisa menjalankan PHP, jadi `web/demo/static-api.js` menggantikan `api.php` di browser (logika hitung sama; hasilnya sudah dibandingkan dengan versi PHP pada data yang sama).
+
+- Data demo fiktif dimuat otomatis saat pertama dibuka, lalu disimpan di **localStorage browser pengunjung** (tidak dibagikan ke siapa pun, tidak ada server). Tombol **Reset demo** di pojok kiri bawah mengembalikannya.
+- "Unduh cadangan" pada demo menghasilkan file JSON dari data browser.
+- Aktifkan: GitHub repo > **Settings > Pages > Build and deployment > Deploy from a branch > Branch `main`, folder `/docs`**. Alamatnya `https://<username>.github.io/<nama-repo>/`.
+- Bangun ulang `docs/` setelah mengubah `public/` atau `demo/`: `python web/build_demo.py`. Untuk pemakaian sungguhan tetap gunakan versi lokal (`start.bat`) agar data tersimpan di SQLite.
