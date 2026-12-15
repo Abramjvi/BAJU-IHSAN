@@ -518,7 +518,7 @@
       bar.innerHTML = 'MODE DEMO: data hanya tersimpan di browser ini. <button style="margin-left:6px;cursor:pointer" id="demoReset">Reset demo</button>';
       document.body.appendChild(bar);
       bar.querySelector('#demoReset').onclick = () => { if (confirm('Kembalikan data demo ke kondisi awal?')) { try { localStorage.removeItem(KEY); } catch (e) { /* abaikan */ } location.reload(); } };
-      if (window.matchMedia('(max-width:860px)').matches) bar.style.left = '10px';
+      if (/toko\.html/.test(location.pathname) || window.matchMedia('(max-width:860px)').matches) bar.style.left = '10px';
     });
   }
 })(typeof window !== 'undefined' ? window : globalThis);

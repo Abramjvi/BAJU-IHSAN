@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toko Baju Band</title>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--bg:#f7f6f3;--card:#fff;--line:#e5e7eb;--acc:#c2410c;--acc2:#7c2d12;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:20;background:#111;color:#fff;display:flex;align-items:center;gap:16px;padding:12px 24px}
+header .logo{font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+header nav{margin-left:auto;display:flex;gap:18px;align-items:center}
+header a{color:#ddd;text-decoration:none;font-size:14px}
+header a:hover{color:#fff}
+.cartbtn{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.hero{background:linear-gradient(120deg,#111 0%,#2a1209 60%,#7c2d12 100%);color:#fff;padding:72px 24px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(30px,6vw,56px);letter-spacing:.02em}
+.hero p{margin:0 auto 24px;max-width:560px;color:#e5d5cc}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:11px 22px;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.steps{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:22px 24px;background:#fff;border-bottom:1px solid var(--line);color:var(--mut);font-size:14px}
+.steps b{color:var(--ink)}
+main{max-width:1150px;margin:0 auto;padding:28px 20px 80px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar input{margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:8px;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:170px;display:flex;align-items:center;justify-content:center;background:#eceae6;position:relative}
+.pic svg{width:110px;height:110px}
+.badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px}
+.badge.low{background:#b45309}.badge.out{background:#6b7280}
+.info{padding:12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.band{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.name{font-weight:600}
+.price{font-weight:700;color:var(--acc)}
+.row{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:8px}
+.row select{padding:7px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:0}
+.empty{color:var(--mut);padding:40px;text-align:center}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:40;justify-content:flex-end}
+.drawer.open{display:flex}
+.panel{background:#fff;width:min(430px,100%);height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0}
+.line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.line .t{flex:1}.line small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:6px 0}
+label{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.panel input,.panel textarea,.panel select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.msg{padding:10px;border-radius:8px;background:#ecfdf5;color:var(--ok);border:1px solid #a7f3d0}
+.err{padding:10px;border-radius:8px;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+footer{background:#111;color:#aaa;text-align:center;padding:24px;font-size:13px}
+@media(max-width:600px){header{padding:10px 14px}header nav a.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo" id="shopName">Toko Baju Band</span>
+  <nav>
+    <a href="#katalog" class="hide">Katalog</a>
+    <a href="#cara" class="hide">Cara pesan</a>
+    <a href="index.html" class="hide">Admin</a>
+    <button class="cartbtn" id="openCart">Keranjang (<span id="cnt">0</span>)</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Merch band, langsung dari kami</h1>
+  <p>Kaos dan apparel band favoritmu. Pilih ukuran, masukkan keranjang, kirim pesanan lewat WhatsApp.</p>
+  <a class="btn" href="#katalog">Lihat katalog</a>
+</section>
+
+<div class="steps" id="cara">
+  <span><b>1.</b> Pilih baju &amp; ukuran</span><span>›</span>
+  <span><b>2.</b> Isi data pengiriman</span><span>›</span>
+  <span><b>3.</b> Kirim pesanan ke WhatsApp</span><span>›</span>
+  <span><b>4.</b> Bayar &amp; barang dikirim</span>
+</div>
+
+<main id="katalog">
+  <div class="bar" id="bands"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>Pembayaran dan ongkir dikonfirmasi lewat WhatsApp setelah pesanan dikirim.</footer>
+
+<div class="drawer" id="drawer">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Keranjang</h2><button class="btn ghost" id="closeCart">Tutup</button></div>
+    <div id="lines"></div>
+    <div class="total"><span>Total barang</span><span id="total">Rp 0</span></div>
+    <div id="form">
+      <label>Nama penerima</label><input id="fNama">
+      <label>No. WhatsApp</label><input id="fHp" inputmode="tel" placeholder="08xxxxxxxxxx">
+      <label>Alamat lengkap</label><textarea id="fAlamat" rows="3"></textarea>
+      <label>Catatan (opsional)</label><input id="fCatatan">
+      <div id="note"></div>
+      <button class="btn" id="submit" style="width:100%;margin-top:10px">Kirim pesanan</button>
+      <small style="color:#6b7280">Ongkir dihitung terpisah dan dikonfirmasi penjual.</small>
+    </div>
+  </div>
+</div>
+
+<script>
+// Nomor WhatsApp penjual (format internasional tanpa +, mis. 6281234567890). Kosongkan bila belum ada.
+const WA_NUMBER = '';
+const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const WARNA = { hitam: '#1f2937', putih: '#f3f4f6', merah: '#b91c1c', biru: '#1d4ed8', hijau: '#15803d', abu: '#6b7280', kuning: '#ca8a04', navy: '#1e3a5f', coklat: '#78350f' };
+let produk = [], band = 'Semua', q = '', cart = JSON.parse(localStorage.getItem('toko-cart') || '{}');
+
+const saveCart = () => localStorage.setItem('toko-cart', JSON.stringify(cart));
+const bySku = s => produk.find(p => p.sku === s);
+function shirt(warna) {
+  const w = String(warna || '').toLowerCase(); const key = Object.keys(WARNA).find(k => w.includes(k));
+  const c = WARNA[key] || '#1f2937';
+  return `<svg viewBox="0 0 100 100"><path d="M30 12 14 24l8 16 8-4v50h40V36l8 4 8-16L70 12c-3 7-10 10-20 10s-17-3-20-10z" fill="${c}" stroke="#00000033" stroke-width="1.5"/></svg>`;
+}
+
+async function load() {
+  const meta = await (await fetch('api.php?a=meta')).json();
+  $('#shopName').textContent = meta.settings.nama_usaha || 'Toko Baju Band';
+  document.title = $('#shopName').textContent;
+  produk = (await (await fetch('api.php?a=crud&e=produk')).json()).rows.filter(p => p.harga_jual > 0);
+  // buang item keranjang yang SKU-nya sudah tidak ada
+  Object.keys(cart).forEach(s => { if (!bySku(s)) delete cart[s]; });
+  render(); renderCart();
+}
+
+function render() {
+  const bands = ['Semua', ...new Set(produk.map(p => p.band).filter(Boolean))];
+  $('#bands').innerHTML = bands.map(b => `<button class="chip ${b === band ? 'on' : ''}" data-b="${esc(b)}">${esc(b)}</button>`).join('') + '<input id="q" placeholder="Cari desain...">';
+  $('#q').value = q;
+  $('#q').oninput = e => { q = e.target.value; grid(); };
+  $('#bands').querySelectorAll('.chip').forEach(b => b.onclick = () => { band = b.dataset.b; render(); });
+  grid();
+}
+
+function grid() {
+  // satu kartu per desain, ukuran dipilih di dropdown
+  const groups = {};
+  produk.filter(p => (band === 'Semua' || p.band === band) && (p.band + ' ' + p.desain).toLowerCase().includes(q.toLowerCase()))
+    .forEach(p => { (groups[p.band + '|' + p.desain + '|' + p.warna] ||= []).push(p); });
+  const keys = Object.keys(groups);
+  if (!keys.length) { $('#grid').innerHTML = '<div class="empty">Belum ada produk yang cocok.</div>'; return; }
+  $('#grid').innerHTML = keys.map((k, i) => {
+    const ORD = ['XS','S','M','L','XL','XXL','3XL'];
+    const g = groups[k].sort((a, b) => ORD.indexOf(a.ukuran) - ORD.indexOf(b.ukuran)), f = g[0]; const ada = g.filter(p => p.sisa > 0);
+    const low = ada.length && ada.every(p => p.sisa <= 5);
+    const badge = !ada.length ? '<span class="badge out">Habis</span>' : low ? '<span class="badge low">Stok tipis</span>' : '';
+    const opts = g.map(p => `<option value="${esc(p.sku)}" ${p.sisa <= 0 ? 'disabled' : ''}>${esc(p.ukuran || 'All size')}${p.sisa <= 0 ? ' (habis)' : ''}</option>`).join('');
+    return `<div class="card"><div class="pic">${shirt(f.warna)}${badge}</div>
+      <div class="info"><span class="band">${esc(f.band)}</span><span class="name">${esc(f.desain)}</span><span class="price">${rp(f.harga_jual)}</span>
+      <div class="row"><select data-g="${i}">${opts}</select><button class="btn" data-add="${i}" ${ada.length ? '' : 'disabled'}>+ Keranjang</button></div></div></div>`;
+  }).join('');
+  $('#grid').querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    const sel = $('#grid').querySelector(`select[data-g="${b.dataset.add}"]`);
+    add(sel.value);
+  });
+}
+
+function add(sku) {
+  const p = bySku(sku); if (!p) return;
+  if ((cart[sku] || 0) + 1 > p.sisa) { alert('Stok ' + p.desain + ' (' + p.ukuran + ') hanya ' + p.sisa); return; }
+  cart[sku] = (cart[sku] || 0) + 1; saveCart(); renderCart(); open();
+}
+function renderCart() {
+  const skus = Object.keys(cart);
+  $('#cnt').textContent = skus.reduce((s, k) => s + cart[k], 0);
+  $('#lines').innerHTML = skus.length ? skus.map(k => { const p = bySku(k); return `<div class="line"><div class="t">${esc(p.band)} · ${esc(p.desain)}<br><small>Ukuran ${esc(p.ukuran)} · ${rp(p.harga_jual)}</small></div>
+    <div class="qty"><button data-m="${esc(k)}">−</button><span>${cart[k]}</span><button data-p="${esc(k)}">+</button></div></div>`; }).join('') : '<div class="empty">Keranjang masih kosong.</div>';
+  $('#lines').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const k = b.dataset.m; if (--cart[k] <= 0) delete cart[k]; saveCart(); renderCart(); });
+  $('#lines').querySelectorAll('[data-p]').forEach(b => b.onclick = () => add(b.dataset.p));
+  $('#total').textContent = rp(skus.reduce((s, k) => s + cart[k] * bySku(k).harga_jual, 0));
+  $('#submit').disabled = !skus.length;
+}
+const open = () => $('#drawer').classList.add('open');
+$('#openCart').onclick = open;
+$('#closeCart').onclick = () => $('#drawer').classList.remove('open');
+$('#drawer').onclick = e => { if (e.target.id === 'drawer') $('#drawer').classList.remove('open'); };
+
+$('#submit').onclick = async () => {
+  const nama = $('#fNama').value.trim(), hp = $('#fHp').value.trim(), alamat = $('#fAlamat').value.trim(), cat = $('#fCatatan').value.trim();
+  const note = $('#note'); note.innerHTML = '';
+  if (!nama || !hp || !alamat) { note.innerHTML = '<div class="err">Nama, nomor WhatsApp, dan alamat wajib diisi.</div>'; return; }
+  const skus = Object.keys(cart); if (!skus.length) return;
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const tgl = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  const no = `WEB-${tgl.replace(/-/g, '')}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  $('#submit').disabled = true;
+  try {
+    for (const k of skus) {
+      const p = bySku(k);
+      const r = await fetch('api.php?a=crud&e=pesanan', { method: 'POST', body: JSON.stringify({ no_pesanan: no, tanggal: tgl, marketplace: 'Lainnya', sku: k, jumlah: cart[k], harga: p.harga_jual, status: 'Diproses' }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Gagal menyimpan pesanan');
+    }
+  } catch (e) { note.innerHTML = '<div class="err">' + esc(e.message) + '</div>'; $('#submit').disabled = false; return; }
+  const items = skus.map(k => { const p = bySku(k); return `- ${p.band} ${p.desain} (${p.ukuran}) x${cart[k]} = ${rp(cart[k] * p.harga_jual)}`; }).join('\n');
+  const total = skus.reduce((s, k) => s + cart[k] * bySku(k).harga_jual, 0);
+  const text = `Halo, saya mau pesan (No. ${no}):\n${items}\nTotal barang: ${rp(total)}\n\nNama: ${nama}\nWhatsApp: ${hp}\nAlamat: ${alamat}${cat ? '\nCatatan: ' + cat : ''}`;
+  cart = {}; saveCart(); renderCart();
+  const link = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}` : '';
+  note.innerHTML = `<div class="msg">Pesanan <b>${esc(no)}</b> tercatat. ${link ? '' : 'Salin teks di bawah dan kirim ke penjual.'}</div>` +
+    (link ? `<a class="btn" style="display:block;text-align:center;margin-top:8px" target="_blank" rel="noopener" href="${link}">Kirim ke WhatsApp</a>` : `<textarea rows="8" readonly style="margin-top:8px">${esc(text)}</textarea>`);
+  load();
+};
+load().catch(e => { $('#grid').innerHTML = '<div class="empty">Gagal memuat produk: ' + esc(e.message) + '</div>'; });
+</script>
+</body>
+</html>

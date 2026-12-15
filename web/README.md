@@ -55,3 +55,6 @@ Folder `docs/` di root repo adalah versi **statis** aplikasi ini untuk GitHub Pa
 - "Unduh cadangan" pada demo menghasilkan file JSON dari data browser.
 - Aktifkan: GitHub repo > **Settings > Pages > Build and deployment > Deploy from a branch > Branch `main`, folder `/docs`**. Alamatnya `https://<username>.github.io/<nama-repo>/`.
 - Bangun ulang `docs/` setelah mengubah `public/` atau `demo/`: `python web/build_demo.py`. Untuk pemakaian sungguhan tetap gunakan versi lokal (`start.bat`) agar data tersimpan di SQLite.
+
+## Tampilan toko untuk pelanggan
+`public/toko.html` (di demo: `.../toko.html`, juga ada tautan di menu admin) adalah halaman depan pemesanan: hero, filter band, pencarian, kartu produk per desain dengan pilihan ukuran, keranjang, dan form data pengiriman. Stok habis tidak bisa dipesan. Saat pesanan dikirim, tiap baris dicatat ke sistem sebagai pesanan **marketplace "Lainnya", status Diproses** (nomor `WEB-tanggal-jam`), lalu muncul teks pesanan atau tombol WhatsApp. Isi `WA_NUMBER` di bagian atas skrip `toko.html` (mis. `6281234567890`) agar tombol langsung membuka WhatsApp penjual. Data pelanggan (nama, alamat) tidak disimpan di database, hanya ada di teks WhatsApp.
