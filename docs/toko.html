@@ -108,7 +108,9 @@ footer{background:#111;color:#aaa;text-align:center;padding:24px;font-size:13px}
 <script src="static-api.js"></script>
 <script>
 // Nomor WhatsApp penjual (format internasional tanpa +, mis. 6281234567890). Kosongkan bila belum ada.
-const WA_NUMBER = '';
+const WA_NUMBER = '628816730928';
+// Email penerima pesanan (tombol cadangan, membuka aplikasi email pelanggan).
+const EMAIL_TO = 'abramjvi@gmail.com';
 const rp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = s => document.querySelector(s);
@@ -206,8 +208,12 @@ $('#submit').onclick = async () => {
   const text = `Halo, saya mau pesan (No. ${no}):\n${items}\nTotal barang: ${rp(total)}\n\nNama: ${nama}\nWhatsApp: ${hp}\nAlamat: ${alamat}${cat ? '\nCatatan: ' + cat : ''}`;
   cart = {}; saveCart(); renderCart();
   const link = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}` : '';
-  note.innerHTML = `<div class="msg">Pesanan <b>${esc(no)}</b> tercatat. ${link ? '' : 'Salin teks di bawah dan kirim ke penjual.'}</div>` +
-    (link ? `<a class="btn" style="display:block;text-align:center;margin-top:8px" target="_blank" rel="noopener" href="${link}">Kirim ke WhatsApp</a>` : `<textarea rows="8" readonly style="margin-top:8px">${esc(text)}</textarea>`);
+  const mail = EMAIL_TO ? `mailto:${EMAIL_TO}?subject=${encodeURIComponent('Pesanan ' + no)}&body=${encodeURIComponent(text)}` : '';
+  const bt = 'display:block;text-align:center;margin-top:8px';
+  note.innerHTML = `<div class="msg">Pesanan <b>${esc(no)}</b> tercatat. Kirim ke penjual lewat salah satu tombol di bawah.</div>` +
+    (link ? `<a class="btn" style="${bt}" target="_blank" rel="noopener" href="${link}">Kirim ke WhatsApp</a>` : '') +
+    (mail ? `<a class="btn ghost" style="${bt}" href="${mail}">Kirim lewat email</a>` : '') +
+    (link || mail ? '' : `<textarea rows="8" readonly style="margin-top:8px">${esc(text)}</textarea>`);
   load();
 };
 load().catch(e => { $('#grid').innerHTML = '<div class="empty">Gagal memuat produk: ' + esc(e.message) + '</div>'; });
