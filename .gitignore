@@ -1,0 +1,7 @@
+# dependensi & build tool
+web/ui/node_modules/
+# database lokal (berisi data usaha/contoh) - jangan diunggah
+web/data/
+*.sqlite
+# file kunci sementara Excel
+~$*
